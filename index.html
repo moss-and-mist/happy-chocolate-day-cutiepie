@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Chocolate Day 🍫</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================= RESET ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+/* ================= BACKGROUND ================= */
+
+body {
+    min-height: 100dvh; /* mobile fix */
+    font-family: 'Dancing Script', cursive;
+
+    background-image: url("bg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Dark overlay for readability */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(2px);
+    z-index: 0;
+}
+
+/* ================= PAGE STRUCTURE ================= */
+
+.page {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 100dvh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    transition: transform 0.8s ease;
+    z-index: 1;
+    padding: 20px;
+}
+
+/* Slide positions */
+#page1 { transform: translateY(0); }
+#page2 { transform: translateY(100%); }
+#page3 { transform: translateY(200%); }
+#page4 { transform: translateY(300%); }
+
+/* ================= CARD ================= */
+
+.card {
+    width: 100%;
+    max-width: 420px;
+    background: linear-gradient(145deg, #4b1f1f, #7a2f2f);
+    border-radius: 30px;
+    padding: 40px 30px;
+    text-align: center;
+    color: #fff3f3;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+}
+
+/* ================= TEXT ================= */
+
+.title {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.text {
+    font-size: 24px;
+    line-height: 1.6;
+}
+
+/* ================= BUTTON ================= */
+
+button {
+    margin-top: 30px;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 30px;
+    font-size: 20px;
+    cursor: pointer;
+    font-family: 'Dancing Script', cursive;
+    background: #ff4d6d;
+    color: white;
+    box-shadow: 0 6px 18px rgba(255,77,109,0.4);
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+/* ================= OPTIONS ================= */
+
+.options label {
+    display: block;
+    margin: 12px 0;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* ================= FLOATING ================= */
+
+.floating {
+    position: fixed;
+    font-size: 22px;
+    animation: floatUp linear forwards;
+    opacity: 0.9;
+    z-index: 2;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 480px) {
+
+    .card { padding: 30px 20px; }
+
+    .title { font-size: 26px; }
+
+    .text { font-size: 20px; }
+
+    button {
+        font-size: 18px;
+        padding: 10px 24px;
+    }
+
+    .options label { font-size: 18px; }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page" id="page1">
+    <div class="card">
+        <div class="title">🍫</div>
+        <div class="text">Tap to unwrap something sweet…</div>
+        <button onclick="goToPage2()">Tap Me</button>
+    </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+    <div class="card">
+        <div class="text">
+            I wanted to give you real chocolate today…  
+            <br><br>
+            but your keto diet said “ABSOLUTELY NOT.” 😤  
+            <br><br>
+            So instead, I made something sweeter —  
+            a chocolate made of my love. 🍫💝
+        </div>
+        <button onclick="goToPage3()">Continue</button>
+    </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+    <div class="card">
+        <div class="title">Make Your Own Keto Chocolate 🍫</div>
+
+        <div class="options">
+            <label><input type="checkbox" value="🥜 Crunchy laughs"> 🥜 Nuts</label>
+            <label><input type="checkbox" value="🍓 Sweet memories"> 🍓 Berries</label>
+            <label><input type="checkbox" value="☕ Late night talks"> ☕ Coffee</label>
+            <label><input type="checkbox" value="💖 Extra unlimited love"> 💖 Extra Love</label>
+        </div>
+
+        <button onclick="prepareChocolate()">Chocolate Ready</button>
+    </div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+    <div class="card">
+        <div class="title">Happy Chocolate Day, Bandhul 🍫💝</div>
+        <div class="text" id="finalBox">
+            Preparing your chocolate...
+        </div>
+    </div>
+</div>
+
+<script>
+
+function goToPage2() {
+    document.getElementById("page1").style.transform = "translateY(-100%)";
+    document.getElementById("page2").style.transform = "translateY(0)";
+}
+
+function goToPage3() {
+    document.getElementById("page2").style.transform = "translateY(-100%)";
+    document.getElementById("page3").style.transform = "translateY(0)";
+}
+
+function prepareChocolate() {
+
+    const selected = document.querySelectorAll('#page3 input:checked');
+    let finalText = "Your custom keto chocolate includes:<br><br>";
+
+    if (selected.length === 0) {
+        finalText += "Pure love. No sugar needed. 💖";
+    } else {
+        selected.forEach(item => {
+            finalText += item.value + "<br>";
+        });
+    }
+
+    finalText += "<br><br>This one is sugar-free… but completely yours. 🍫💝";
+
+    document.getElementById("finalBox").innerHTML = finalText;
+
+    document.getElementById("page3").style.transform = "translateY(-100%)";
+    document.getElementById("page4").style.transform = "translateY(0)";
+
+    startFloating();
+}
+
+function startFloating() {
+
+    setInterval(() => {
+
+        let float = document.createElement("div");
+        float.className = "floating";
+        float.innerHTML = Math.random() > 0.5 ? "🍫" : "💖";
+
+        float.style.left = Math.random() * 100 + "vw";
+        float.style.top = (70 + Math.random() * 30) + "vh";
+        float.style.animationDuration = (5 + Math.random() * 4) + "s";
+
+        document.body.appendChild(float);
+
+        setTimeout(() => float.remove(), 9000);
+
+    }, 1500);
+}
+
+</script>
+
+</body>
+</html>
